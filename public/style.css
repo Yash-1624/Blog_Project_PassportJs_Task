@@ -1,0 +1,706 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg-dark: #0a0118;
+    --bg-card: #1a0b2e;
+    --primary: #7c3aed;
+    --primary-light: #a78bfa;
+    --accent: #ec4899;
+    --danger: #f43f5e;
+    --success: #10b981;
+    --text-main: #f0f4f8;
+    --text-muted: #a8b3cf;
+    --border-glow: rgba(124, 58, 237, 0.3);
+    --card-shadow: rgba(124, 58, 237, 0.15);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #0a0118 0%, #1a0b2e 50%, #16213e 100%);
+    background-attachment: fixed;
+    color: var(--text-main);
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* Animated Background Particles */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(circle at 20% 50%, rgba(124, 58, 237, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: bgPulse 8s ease-in-out infinite;
+}
+
+@keyframes bgPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 0.8;
+    }
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    background: rgba(10, 1, 24, 0.8);
+    backdrop-filter: blur(20px) saturate(180%);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border-glow);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    animation: slideDown 0.5s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-100%);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.navbar h2 {
+    font-size: 28px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 30px rgba(124, 58, 237, 0.5);
+    position: relative;
+}
+
+.navbar h2::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    transition: width 0.3s ease;
+}
+
+.navbar h2:hover::after {
+    width: 100%;
+}
+
+.navbar div,
+.navbar>a {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+/* Links in navbar that aren't buttons */
+.navbar a:not(.btn) {
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 10px 20px;
+    border-radius: 12px;
+    background: rgba(124, 58, 237, 0.1);
+    border: 2px solid var(--border-glow);
+    transition: all 0.3s ease;
+}
+
+.navbar a:not(.btn):hover {
+    background: rgba(124, 58, 237, 0.2);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* ================= BUTTONS ================= */
+.btn {
+    padding: 11px 24px;
+    border-radius: 14px;
+    border: 2px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: inline-block;
+    white-space: nowrap;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.btn:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+/* CREATE / EDIT */
+.btn-primary {
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+    color: #fff;
+    box-shadow: 0 8px 20px var(--card-shadow);
+    border: 2px solid rgba(124, 58, 237, 0.5);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(124, 58, 237, 0.5);
+}
+
+/* DELETE / LOGOUT */
+.btn-danger {
+    background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+    color: #fff;
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.3);
+    border: 2px solid rgba(244, 63, 94, 0.5);
+}
+
+.btn-danger:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(244, 63, 94, 0.5);
+}
+
+/* SECONDARY */
+.btn-secondary {
+    background: rgba(124, 58, 237, 0.1);
+    color: var(--primary-light);
+    border: 2px solid var(--border-glow);
+    backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+    background: rgba(124, 58, 237, 0.2);
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+/* ================= CONTAINER ================= */
+.container {
+    width: 92%;
+    max-width: 1280px;
+    margin: 50px auto;
+    position: relative;
+    z-index: 1;
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= BLOG GRID ================= */
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 32px;
+}
+
+/* ================= BLOG CARD ================= */
+.blog-card {
+    background: linear-gradient(145deg, rgba(26, 11, 46, 0.9), rgba(10, 1, 24, 0.8));
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid var(--border-glow);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    backdrop-filter: blur(10px);
+}
+
+.blog-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 24px;
+    padding: 2px;
+    background: linear-gradient(135deg, var(--primary), var(--accent), var(--primary));
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    pointer-events: none;
+}
+
+.blog-card:hover::before {
+    opacity: 1;
+}
+
+.blog-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 30px 80px rgba(124, 58, 237, 0.4);
+}
+
+/* Image wrapper for proper aspect ratio */
+.blog-card>a:first-child {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    height: 240px;
+}
+
+.blog-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+    display: block;
+}
+
+.blog-card:hover img {
+    transform: scale(1.1);
+}
+
+/* Image Overlay Gradient */
+.blog-card>a:first-child::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, transparent 0%, rgba(10, 1, 24, 0.8) 100%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Blog card links styling */
+.blog-card>a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.blog-card>a h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.4;
+    padding: 20px 24px 0;
+}
+
+/* Edit and Delete links in blog card */
+.blog-card>a:not(:first-child) {
+    display: inline-block;
+    text-decoration: none;
+    padding: 10px 20px;
+    margin: 10px;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Edit link */
+.blog-card>a[href*="/edit"] {
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+    color: #fff;
+    border: 2px solid rgba(124, 58, 237, 0.5);
+}
+
+.blog-card>a[href*="/edit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(124, 58, 237, 0.4);
+}
+
+/* Delete link */
+.blog-card>a[href*="/delete"] {
+    background: linear-gradient(135deg, #f43f5e 0%, #ec4899 100%);
+    color: #fff;
+    border: 2px solid rgba(244, 63, 94, 0.5);
+}
+
+.blog-card>a[href*="/delete"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(244, 63, 94, 0.4);
+}
+
+/* ================= BLOG CONTENT ================= */
+.blog-content {
+    padding: 24px;
+    flex: 1;
+    position: relative;
+    z-index: 2;
+}
+
+.blog-content h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #fff 0%, var(--primary-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.4;
+}
+
+.blog-content p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 12px;
+}
+
+.blog-content small {
+    display: inline-block;
+    margin-top: 8px;
+    padding: 6px 14px;
+    background: rgba(124, 58, 237, 0.15);
+    border-radius: 20px;
+    color: var(--primary-light);
+    font-size: 12px;
+    font-weight: 500;
+    border: 1px solid var(--border-glow);
+}
+
+/* ================= BLOG ACTIONS ================= */
+.blog-actions {
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    background: rgba(124, 58, 237, 0.05);
+    border-top: 2px solid var(--border-glow);
+    position: relative;
+    z-index: 2;
+}
+
+.blog-actions .btn {
+    flex: 1;
+    text-align: center;
+    padding: 12px 0;
+    font-size: 13px;
+}
+
+/* ================= FORMS ================= */
+.form-card {
+    background: linear-gradient(145deg, rgba(26, 11, 46, 0.95), rgba(10, 1, 24, 0.9));
+    padding: 40px;
+    border-radius: 28px;
+    max-width: 600px;
+    margin: 80px auto;
+    border: 2px solid var(--border-glow);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.7), 0 0 60px rgba(124, 58, 237, 0.2);
+    position: relative;
+    backdrop-filter: blur(20px);
+    animation: fadeInScale 0.6s ease-out;
+    z-index: 1;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.form-card h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-weight: 700;
+    font-size: 26px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Image preview in edit form */
+.form-card img {
+    width: 100%;
+    border-radius: 16px;
+    margin-bottom: 20px;
+    border: 2px solid var(--border-glow);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+.form-group {
+    margin-bottom: 22px;
+    position: relative;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border-radius: 14px;
+    border: 2px solid var(--border-glow);
+    background: rgba(10, 1, 24, 0.6);
+    color: var(--text-main);
+    font-size: 14px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+    transform: translateY(-2px);
+}
+
+.form-group textarea {
+    resize: none;
+    height: 150px;
+}
+
+/* File input styling */
+.form-group input[type="file"] {
+    padding: 12px;
+    cursor: pointer;
+    background: rgba(124, 58, 237, 0.1);
+}
+
+.form-group input[type="file"]::-webkit-file-upload-button {
+    background: linear-gradient(135deg, #7c3aed 0%, #a78bfa 100%);
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 12px;
+    transition: all 0.3s ease;
+}
+
+.form-group input[type="file"]::-webkit-file-upload-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4);
+}
+
+/* ================= LOGIN / SIGNUP ================= */
+.login-box {
+    background: linear-gradient(145deg, rgba(26, 11, 46, 0.95), rgba(10, 1, 24, 0.9));
+    padding: 44px;
+    border-radius: 28px;
+    width: 90%;
+    max-width: 450px;
+    margin: 120px auto;
+    border: 2px solid var(--border-glow);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8), 0 0 80px rgba(124, 58, 237, 0.3);
+    backdrop-filter: blur(20px);
+    position: relative;
+    animation: fadeInScale 0.6s ease-out;
+    z-index: 1;
+}
+
+.login-box::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: conic-gradient(transparent,
+            rgba(124, 58, 237, 0.1),
+            transparent 30%);
+    animation: rotate 4s linear infinite;
+    z-index: -1;
+}
+
+@keyframes rotate {
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.login-box h2 {
+    text-align: center;
+    margin-bottom: 28px;
+    font-weight: 700;
+    font-size: 28px;
+    background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px 18px;
+    margin-bottom: 18px;
+    border-radius: 14px;
+    border: 2px solid var(--border-glow);
+    background: rgba(10, 1, 24, 0.6);
+    color: var(--text-main);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.login-box input::placeholder {
+    color: var(--text-muted);
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+    transform: translateY(-2px);
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.login-box p {
+    text-align: center;
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 14px;
+}
+
+.login-box p a {
+    color: var(--primary-light);
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.login-box p a:hover {
+    color: var(--accent);
+    text-shadow: 0 0 10px rgba(124, 58, 237, 0.5);
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-dark);
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--accent), var(--primary));
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 16px;
+        text-align: center;
+        padding: 20px 24px;
+    }
+
+    .navbar div {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .blog-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .blog-card>a:not(:first-child) {
+        width: calc(50% - 20px);
+        margin: 10px 5px;
+    }
+}
+
+@media (max-width: 480px) {
+    .blog-card>a:first-child {
+        height: 200px;
+    }
+
+    .form-card,
+    .login-box {
+        margin: 40px 20px;
+        padding: 30px;
+    }
+
+    .navbar h2 {
+        font-size: 24px;
+    }
+
+    .blog-card>a:not(:first-child) {
+        width: 100%;
+        margin: 8px 10px;
+    }
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>
+        <%= blog.title %>
+    </title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <div class="navbar">
+        <h2>Blog Details</h2>
+        <div>
+            <a href="/blogs" class="btn btn-secondary">Back</a>
+            <a href="/edit/<%= blog._id %>" class="btn btn-primary">Edit</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="blog-card">
+            <img src="/uploads/<%= blog.image %>">
+
+            <div class="blog-content">
+                <h3>
+                    <%= blog.title %>
+                </h3>
+                <p>
+                    <%= blog.content %>
+                </p>
+                <small>Written by <%= blog.author %></small>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Index Page</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <h2>My Blog</h2>
+        <a href="/create">Create</a>
+        <a href="/logout">Logout</a>
+    </div>
+
+    <div class="container blog-grid">
+        <% blogs.forEach(blog=> { %>
+            <div class="blog-card">
+                <a href="/blogs/<%= blog._id %>">
+                    <img src="/uploads/<%= blog.image %>">
+                    <h3>
+                        <%= blog.title %>
+                    </h3>
+                </a>
+                <a href="/edit/<%= blog._id %>">Edit</a>
+                <a href="/delete/<%= blog._id %>">Delete</a>
+            </div>
+            <% }) %>
+    </div>
+</body>
+
+</html>
